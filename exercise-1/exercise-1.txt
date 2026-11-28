@@ -1,0 +1,62 @@
+Task #1 Creating a collection and inserting three students.
+
+db.students.insertMany(
+  [
+    {
+      name: "Mohamed Awil",
+      email: "mohamedawil110@gmail.com",
+      age: 22,
+      courses: ["React", "MongoDB"]
+    },
+    {
+      name: "Hassan Ali",
+      email: "hassan13@gmail.com",
+      age: 22,
+      courses: ["HTML", "javaScript"]
+    },
+    {
+      name: "Ayaan Farah",
+      email: "ayaanfarah@gmail.com",
+      age: 22,
+      courses: ["Node.js", "SQL"]
+    }
+]
+)
+
+
+Task #2 Using find() to view data
+
+db.students.find()
+
+
+Task #3 Updating a student's email
+
+db.students.updateOne(
+  {
+    name:"Hassan Ali"
+  },
+  {$set:{email: "hassan10@gmail.com"}}
+)
+
+
+Task #4 Deleting one student
+
+db.students.deleteOne({name: "Ayaan Farah"})
+
+
+Task #5 Inserting a student with a nested object
+
+db.students.insertOne(
+  {
+  name: "Hamiimo omar",
+  age: 21,
+  email: "halima45@gmail.com",
+
+  address: {
+    city: "Guri'el",
+    country: "Somalia",
+    street: "Waberi"
+  }
+}
+
+
