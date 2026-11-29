@@ -1,0 +1,65 @@
+Task #1 Finding students older than 22
+
+db.students.find({
+age: {$gt: 22}
+})
+
+
+Task #2 Finding students enrolled in React
+
+db.students.find({
+  courses: "React"
+})
+
+
+Task #3 Finding students whose name starts with "S"
+
+db.students.find({
+  name: {$regex: /^S/}
+})
+
+
+Task #4 Finding students whose age is either 18 or 21
+
+db.students.find({
+  age: {$in: [18,21]}
+})
+
+
+Task #5 Finding students who are NOT use Gmail
+
+db.students.find({
+  email: {$not: /@gmail\.com$/}
+})
+
+
+Task #6 Finding students enrolled in React and older than 20
+
+db.students.find({
+  courses: "React",
+  age: {$gt: 20}
+})
+
+
+Task #7 Finding students enrolled in React or Node.js
+
+db.students.find({
+  $or: [
+    {courses: "React"},
+    {courses: "Node.js"}
+  ]
+})
+
+
+
+Task #8 BONUS using $regex to match names containing "x" or emails ending in .edu
+
+db.students.find({
+  $or: [
+    {name: {$regex: /x/}},
+    {email: {$regex: /.edu$/}}
+  ]
+})
+
+
+
