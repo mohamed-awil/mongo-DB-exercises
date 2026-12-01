@@ -1,0 +1,70 @@
+Task #1 Inserting 3 students with with fields
+• name, email, points, courses (array)
+
+db.students.insertMany([
+
+  {
+    name : "Mohamed Awil",
+    email: "mohamedawil110@gmail.com",
+    points: 59,
+    courses: ["HTML", "CSS", "javaScript"]
+  },
+  {
+    name : "Hassan Hersi",
+    email: "hassanhersi@gmail.com",
+    points: 58,
+    courses: ["Tailwind CSS", "React", "javaScript"]
+  },
+  {
+    name : "Deka Osman",
+    email: "dekaosman11@gmail.com",
+    points: 56,
+    courses: ["Next.js", "Node.js", "javaScript"]
+  },
+])
+
+
+Task #2 Using $set to update one email
+
+db.students.updateOne(
+  {name: "Hassan Hersi"},
+  {$set: {email: "hassan13@gmail.com"}}
+)
+
+
+Task #3 Using $inc to increase points
+
+db.students.updateMany(
+  {},
+  {$inc: {points: 40}}
+)
+
+
+Task #4 Using $push to add a new course
+
+db.students.updateMany(
+  {},
+  {$push: {courses: "Git & GitHub"}}
+)
+
+
+Task #5 Using $pull to remove a course
+
+db.students.updateMany(
+  {},
+  {$pull: {courses: "Git & GitHub"}}
+)
+
+
+Task #6 BONUS: Updating one student with $set, $inc and $push together
+
+db.students.updateOne(
+  {name: "Deka Osman"},
+  {
+    $set: {email: "deka10@gmail.com"},
+    $inc: {points: 3},
+    $push: {courses: {$each: ["HTML", "CSS"]}}
+  }
+)
+
+
